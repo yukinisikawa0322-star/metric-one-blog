@@ -105,12 +105,24 @@ function navCurrent(url: string): "page" | "true" | undefined {
 const lang = getSiteLocale() ?? "en";
 const monogram = [...siteTitle.trim()][0]?.toUpperCase() ?? "";
 const year = new Date().getFullYear();
+// Public production hostname only. Keep staging and localhost untracked.
+// Deploy only after disabling Google Tag Gateway on this exact hostname.
+const enableGtm = import.meta.env.PROD && Astro.url.hostname === "blog.metric-one.jp";
 ---
 
 <!doctype html>
 <html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
+		{enableGtm && (
+			<script is:inline>
+				(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+				j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+				'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+				})(window,document,'script','dataLayer','GTM-NSMFZL2P');
+			</script>
+		)}
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<Font cssVariable="--font-body" preload />
 		<Font cssVariable="--font-mono" />
@@ -137,6 +149,10 @@ const year = new Date().getFullYear();
 		</script>
 	</head>
 	<body>
+		{enableGtm && (
+			<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NSMFZL2P"
+				height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+		)}
 		<EmDashBodyStart page={pageCtx} />
 		<a href="#main" class="skip-link">Skip to content</a>
 		<header class="site-header">
