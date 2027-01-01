@@ -13,9 +13,31 @@
 	"r2_buckets": [
 		{
 			"binding": "MEDIA",
-			"bucket_name": "metric-one-blog-media","preview_bucket_name": "metric-one-blog-media",
+			"bucket_name": "metric-one-blog-media","preview_bucket_name": "metric-one-blog-preview-media",
 		},
 	],
+	// Production SESSION is already bound in the dashboard; keep the same namespace.
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "645be626b3ba4f0a8af3a07c4457b136",
+			"preview_id": "bd5524048bda45adb431d8edf80c3f7a",
+		},
+	],
+	// Branch Preview resources must never point at production.
+	"previews": {
+		"vars": { "METRIC_BLOG_PREVIEW": "1" },
+		"kv_namespaces": [
+			{ "binding": "SESSION", "id": "bd5524048bda45adb431d8edf80c3f7a" },
+		],
+		"d1_databases": [
+			{ "binding": "DB", "database_name": "metric-one-blog-preview", "database_id": "06a5da49-b899-45d6-85b3-7f2c73dc6ea1" },
+		],
+		"r2_buckets": [
+			{ "binding": "MEDIA", "bucket_name": "metric-one-blog-preview-media" },
+		],
+		"images": { "binding": "IMAGES" },
+	},
 	// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
 	// "worker_loaders": [{ "binding": "LOADER" }],
 	// General maintenance cron trigger
